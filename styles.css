@@ -42,6 +42,7 @@
   --blink-step: steps(2, start);
 }
 
+html.light-mode,
 body.light-mode {
   --paper: #f6f3ec;
   --panel-1: #fffdf7;
@@ -96,7 +97,7 @@ body {
   color: var(--text);
   font-family: var(--font-body);
   line-height: 1.62;
-  overflow-x: hidden;
+  overflow-x: clip;
   transition: background-color 0.3s, color 0.3s;
 }
 
@@ -149,8 +150,9 @@ i { font-style: normal; }
   height: 100%;
   z-index: 0;
   pointer-events: none;
-  filter: blur(3px);
+  filter: blur(1.5px);
   opacity: 0.85;
+  contain: strict;
 }
 
 .site-header, main, .site-footer { position: relative; z-index: 1; }
@@ -395,6 +397,11 @@ section {
   padding: 5.5rem clamp(1.25rem, 4vw, 2.5rem);
 }
 
+main > section:not(.hero) {
+  content-visibility: auto;
+  contain-intrinsic-size: auto none auto 480px;
+}
+
 .section-head { margin-bottom: 2.4rem; }
 
 .section-head h2 {
@@ -420,20 +427,37 @@ section {
 
 /* ---------- HERO ---------- */
 .hero {
+  position: relative;
   display: flex;
   align-items: center;
   min-height: 84vh;
-  max-width: 1120px;
+  max-width: none;
+  width: 100%;
   margin: 0 auto;
   padding: 4.5rem clamp(1.25rem, 4vw, 2.5rem);
+  overflow: clip;
+}
+
+.hero-field-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+  display: block;
 }
 
 .hero-inner {
+  position: relative;
+  z-index: 1;
   display: grid;
   grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
   align-items: center;
   gap: clamp(2rem, 5vw, 4rem);
   width: 100%;
+  max-width: calc(1120px - 2 * clamp(1.25rem, 4vw, 2.5rem));
+  margin: 0 auto;
 }
 
 .hero h1 {
@@ -523,10 +547,12 @@ section {
 
 .portrait {
   width: 100%;
+  height: auto;
   object-fit: cover;
   border: var(--bw) solid var(--line);
   box-shadow: var(--shadow-sm);
   background: var(--panel-2);
+  transition: transform 0.35s var(--ease);
 }
 
 .portrait-meta {
@@ -568,8 +594,6 @@ section {
   transform: rotate(4deg);
   animation: sticker-float 4.2s ease-in-out -2.1s infinite alternate;
 }
-
-.portrait { transition: transform 0.35s var(--ease); }
 
 .hero-portrait:hover .portrait {
   transform: rotate(-0.8deg) scale(1.02);
@@ -626,9 +650,7 @@ section {
 .grid-3 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); }
 
 .terminal-window {
-  background: color-mix(in srgb, var(--panel-1) 92%, transparent);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
+  background: color-mix(in srgb, var(--panel-1) 94%, transparent);
   border: var(--bw) solid var(--line);
   box-shadow: var(--shadow);
 }
@@ -945,6 +967,7 @@ section {
   transition: opacity 0.18s, visibility 0.18s;
 }
 
+html.light-mode .modal-overlay,
 body.light-mode .modal-overlay { background: rgba(16, 20, 28, 0.5); }
 
 .modal-overlay.active {
@@ -957,6 +980,7 @@ body.light-mode .modal-overlay { background: rgba(16, 20, 28, 0.5); }
   background: var(--panel-1);
   border: var(--bw) solid var(--line);
   box-shadow: 8px 8px 0 0 var(--green);
+  contain: layout style;
   transform: translateY(16px);
   transition: transform 0.22s var(--ease);
 }
@@ -1028,6 +1052,8 @@ body.light-mode .modal-overlay { background: rgba(16, 20, 28, 0.5); }
   padding: 2.6rem 1.5rem 2.2rem;
   border-top: var(--bw) solid var(--line);
   text-align: center;
+  content-visibility: auto;
+  contain-intrinsic-size: auto none auto 160px;
 }
 
 .footer-wordmark {
@@ -1188,6 +1214,15 @@ body.light-mode .modal-overlay { background: rgba(16, 20, 28, 0.5); }
   .btn-send { width: 100%; }
 
   .sticker { font-size: 0.66rem; padding: 0.3rem 0.55rem; }
+}
+
+/* ---------- OFFSCREEN ANIMATION PAUSING ---------- */
+.is-offscreen .marquee-track,
+.is-offscreen .sticker,
+.is-offscreen .label-cursor,
+.is-offscreen .stat-dot,
+.is-offscreen .caret {
+  animation-play-state: paused;
 }
 
 /* ---------- REDUCED MOTION ---------- */

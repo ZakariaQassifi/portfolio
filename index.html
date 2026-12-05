@@ -15,11 +15,20 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=IBM+Plex+Mono:wght@400;500;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=IBM+Plex+Mono:wght@400;500;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=IBM+Plex+Mono:wght@400;500;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet"></noscript>
+  <script>try{var t=localStorage.getItem('theme');if(!t||t==='light')document.documentElement.classList.add('light-mode');}catch(e){}</script>
   <link rel="stylesheet" href="styles.css">
   <link rel="icon" type="image/svg+xml" href="logo/ZQlogo.svg">
 </head>
 <body>
+
+  <svg aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden">
+    <defs>
+      <symbol id="icon-github" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></symbol>
+      <symbol id="icon-linkedin" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></symbol>
+    </defs>
+  </svg>
 
   <div class="scroll-progress" aria-hidden="true"></div>
 
@@ -30,7 +39,10 @@
   <!-- HEADER -->
   <header class="site-header">
     <a href="#" class="logo" aria-label="Zakaria Qassifi — back to top">
-      <img src="logo/newZQ.png" alt="" class="logo-img">
+      <picture>
+        <source type="image/webp" srcset="logo/newZQ.webp">
+        <img src="logo/newZQ.png" alt="" class="logo-img" width="38" height="38" decoding="async">
+      </picture>
       <span class="logo-text">ZAKARIA<span class="logo-dot">.</span>QASSIFI</span>
     </a>
 
@@ -44,11 +56,11 @@
 
     <div class="header-btns">
       <a href="https://github.com/ZakariaQassifi" target="_blank" rel="noopener" class="btn btn-outline">
-        <svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+        <svg width="14" height="14" fill="currentColor" aria-hidden="true"><use href="#icon-github"/></svg>
         GitHub
       </a>
       <a href="https://www.linkedin.com/in/zakaria-qassifi-87874b286/" target="_blank" rel="noopener" class="btn btn-outline">
-        <svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+        <svg width="14" height="14" fill="currentColor" aria-hidden="true"><use href="#icon-linkedin"/></svg>
         LinkedIn
       </a>
       <button type="button" class="btn btn-accent" onclick="openCVModal(this)">
@@ -73,6 +85,7 @@
 
     <!-- HERO -->
     <section class="hero reveal">
+      <canvas id="hero-field-canvas" class="hero-field-canvas" aria-hidden="true"></canvas>
       <div class="hero-inner">
         <div class="hero-text">
           <p class="label cmd-prompt"># whoami<span class="label-cursor">_</span></p>
@@ -91,11 +104,11 @@
               Download CV
             </a>
             <a href="https://github.com/ZakariaQassifi" target="_blank" rel="noopener" class="btn btn-outline btn-lg">
-              <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+              <svg width="16" height="16" fill="currentColor" aria-hidden="true"><use href="#icon-github"/></svg>
               GitHub
             </a>
             <a href="https://www.linkedin.com/in/zakaria-qassifi-87874b286/" target="_blank" rel="noopener" class="btn btn-outline btn-lg">
-              <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+              <svg width="16" height="16" fill="currentColor" aria-hidden="true"><use href="#icon-linkedin"/></svg>
               LinkedIn
             </a>
           </div>
@@ -114,7 +127,10 @@
               <span class="window-title">zakaria.svg — preview</span>
             </div>
             <div class="terminal-body">
-              <img src="pic/dexter.png" alt="Dexter cartoon avatar of Zakaria Qassifi" class="portrait">
+              <picture>
+                <source type="image/webp" srcset="pic/dexter.webp">
+                <img src="pic/dexter.png" alt="Dexter cartoon avatar of Zakaria Qassifi" class="portrait" width="460" height="450" fetchpriority="high" decoding="async">
+              </picture>
               <figcaption class="portrait-meta">::computer_engineering::<br>::artificial_intelligence::</figcaption>
             </div>
             <span class="sticker sticker-green">10</span>
@@ -403,6 +419,6 @@
     <p>© 2026 Zakaria Qassifi — built with HTML, CSS &amp; JavaScript. No frameworks harmed.</p>
   </footer>
 
-  <script src="script.js"></script>
+  <script defer src="script.js"></script>
 </body>
 </html>
