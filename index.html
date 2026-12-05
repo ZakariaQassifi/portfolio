@@ -362,9 +362,12 @@
       </div>
 
       <div class="terminal-window contact-terminal">
-        <div class="terminal-head">
-          <span class="dots" aria-hidden="true"><i class="dot dot-red"></i><i class="dot dot-yellow"></i><i class="dot dot-green"></i></span>
-          <span class="window-title">zexter — chat interface</span>
+        <div class="terminal-head chat-terminal-head">
+          <div class="chat-head-left">
+            <span class="dots" aria-hidden="true"><i class="dot dot-red"></i><i class="dot dot-yellow"></i><i class="dot dot-green"></i></span>
+            <span class="window-title">zexter — chat interface</span>
+          </div>
+          <button type="button" id="zexter-clear" class="chat-clear-btn" title="Clear chat history" aria-label="Clear chat history">clear</button>
         </div>
 
         <div class="terminal-body chat-wrapper">
@@ -373,7 +376,7 @@
               <p class="msg-head"><span class="msg-prefix">zexter@ai</span><span class="msg-time">[INIT]</span></p>
               <div class="msg-content">
                 <p><strong class="term-user">Hello! I'm Zexter 🤖</strong></p>
-                <p class="term-desc">I help Zakaria connect with you. Ask me anything.</p>
+                <p class="term-desc">Zakaria's terminal assistant. Ask about projects, AI/OOP skills, CV, availability—in EN, FR, or Darija.</p>
                 <ul class="contact-quicklist">
                   <li><span aria-hidden="true">→</span> Email: <a href="mailto:zakariaqassifi10@gmail.com">zakariaqassifi10@gmail.com</a></li>
                   <li><span aria-hidden="true">→</span> Phone: <a href="tel:+212633008210">+212 633-008210</a></li>
@@ -384,10 +387,12 @@
             </div>
           </div>
 
+          <div id="zexter-suggestions" class="chat-suggestions" aria-label="Suggested topics"></div>
+
           <form id="zexter-form" class="chat-form" onsubmit="handleZexterMessage(event);">
             <div class="chat-input-wrap">
               <label class="chat-prompt" for="zexter-input">you@guest:~$</label>
-              <input type="text" id="zexter-input" placeholder="Type your message..." autocomplete="off" required>
+              <input type="text" id="zexter-input" placeholder="Ask about projects, skills, CV, or say salam..." autocomplete="off" required>
             </div>
             <button type="submit" class="btn btn-accent btn-send">send_message.sh<span class="caret">▌</span></button>
           </form>

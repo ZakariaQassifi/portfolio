@@ -812,6 +812,44 @@ main > section:not(.hero) {
 /* ---------- CONTACT / CHAT ---------- */
 .contact-terminal { max-width: 780px; }
 
+.chat-terminal-head {
+  justify-content: space-between;
+}
+
+.chat-head-left {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  min-width: 0;
+}
+
+.chat-clear-btn {
+  padding: 0.18rem 0.55rem;
+  background: var(--panel-1);
+  color: var(--muted);
+  border: var(--bw) solid var(--line);
+  box-shadow: 2px 2px 0 0 var(--line);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  transition: transform 0.14s var(--ease), box-shadow 0.14s var(--ease), background 0.15s, color 0.15s;
+}
+
+.chat-clear-btn:hover {
+  transform: translate(-1px, -1px);
+  background: var(--red);
+  color: var(--on-ink);
+  box-shadow: 3px 3px 0 0 var(--line);
+}
+
+.chat-clear-btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: 0 0 0 0 var(--line);
+}
+
 .chat-wrapper {
   display: flex;
   flex-direction: column;
@@ -897,6 +935,152 @@ main > section:not(.hero) {
 }
 
 .msg-content a:hover { color: var(--green); }
+
+.msg-text { white-space: pre-line; }
+
+.msg-bullets {
+  display: grid;
+  gap: 0.28rem;
+  margin: 0.5rem 0 0 0.15rem;
+  list-style: none;
+}
+
+.msg-bullets li {
+  position: relative;
+  padding-left: 1.1rem;
+  font-size: 0.9rem;
+}
+
+.msg-bullets li::before {
+  content: "→";
+  position: absolute;
+  left: 0;
+  color: var(--green);
+  font-weight: 800;
+}
+
+.chat-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-top: 0.7rem;
+}
+
+.chat-action-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.32rem 0.68rem;
+  background: var(--panel-1);
+  color: var(--head);
+  border: var(--bw) solid var(--line);
+  box-shadow: 2px 2px 0 0 var(--line);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.13s var(--ease), box-shadow 0.13s var(--ease), background 0.15s, color 0.15s;
+}
+
+.chat-action-btn--accent {
+  background: var(--green);
+  color: var(--on-ink);
+}
+
+.chat-action-btn:hover {
+  transform: translate(-2px, -2px);
+  background: var(--green);
+  color: var(--on-ink);
+  box-shadow: 3px 3px 0 0 var(--line);
+}
+
+.chat-action-btn--accent:hover {
+  background: var(--blue);
+  color: var(--paper);
+}
+
+.chat-action-btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: 0 0 0 0 var(--line);
+}
+
+.chat-action-btn.is-copied {
+  background: var(--amber);
+  color: var(--on-ink);
+}
+
+.chat-suggestions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.chat-suggestions:empty { display: none; }
+
+.chat-chip {
+  padding: 0.28rem 0.65rem;
+  background: var(--panel-2);
+  color: var(--head);
+  border: var(--bw) solid var(--line);
+  box-shadow: 2px 2px 0 0 var(--line);
+  font-family: var(--font-mono);
+  font-size: 0.69rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: transform 0.13s var(--ease), box-shadow 0.13s var(--ease), background 0.15s, color 0.15s;
+}
+
+.chat-chip:hover {
+  transform: translate(-2px, -2px);
+  background: var(--green);
+  color: var(--on-ink);
+  box-shadow: 3px 3px 0 0 var(--line);
+}
+
+.chat-chip:active {
+  transform: translate(2px, 2px);
+  box-shadow: 0 0 0 0 var(--line);
+}
+
+.chat-typing-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+}
+
+.typing-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.28rem;
+}
+
+.typing-dots span {
+  width: 6px;
+  height: 6px;
+  background: var(--green);
+  border: 1px solid var(--line);
+  animation: typing-pulse 0.9s ease-in-out infinite;
+}
+
+.typing-dots span:nth-child(2) { animation-delay: 0.15s; }
+.typing-dots span:nth-child(3) { animation-delay: 0.3s; }
+
+@keyframes typing-pulse {
+  0%, 100% { opacity: 0.25; transform: translateY(0); }
+  50% { opacity: 1; transform: translateY(-2px); }
+}
+
+.is-offscreen .typing-dots span {
+  animation-play-state: paused;
+}
 
 .chat-form {
   display: flex;
