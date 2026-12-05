@@ -11,7 +11,7 @@ I'm passionate about **object-oriented architecture** and **practical, terminal-
 ### Experience & activities
 
 - **Vice-President** — Al Khawarizmi IT & Robotics Club: organized technology and robotics workshops, academic events, hackathons; managed communication channels and partnerships.
-- **Designer & Responsable Média (2025–2026)** — Al Khawarizmi IT & Robotics Club: designed event posters (affiches), social media posts, and managed club media communication.
+- **Designer & Head of Media (2025–2026)** — Al Khawarizmi IT & Robotics Club: led visual communication and graphic design; created social media posts, promotional posters, roll-ups, X-banners, and presentation decks for technical workshops.
 - **Organizer & event facilitator** — Hackathon Vibe Coding 2026: public communication strategy, sponsorships and academic partnerships.
 
 ### Skills

@@ -474,8 +474,8 @@ const ZEXTER_INTENTS = [
   {
     id: 'experience',
     threshold: 2,
-    phrases: ['activities and roles', 'club leadership', 'work experience', 'social media', 'responsable media'],
-    keywords: ['experience', 'experiences', 'role', 'roles', 'club', 'alkhawarizmi', 'khawarizmi', 'robotics', 'president', 'vice', 'hackathon', 'vibe', 'organizer', 'leadership', 'workshop', 'workshops', 'events', 'designer', 'design', 'media', 'affiche', 'affiches', 'poster', 'posters', 'social', 'responsable'],
+    phrases: ['activities and roles', 'club leadership', 'work experience', 'social media', 'head of media', 'graphic design', 'presentation decks', 'responsable media'],
+    keywords: ['experience', 'experiences', 'role', 'roles', 'club', 'alkhawarizmi', 'khawarizmi', 'robotics', 'president', 'vice', 'hackathon', 'vibe', 'organizer', 'leadership', 'workshop', 'workshops', 'events', 'designer', 'design', 'graphic', 'branding', 'media', 'affiche', 'affiches', 'poster', 'posters', 'rollup', 'rollups', 'banner', 'banners', 'xbanner', 'deck', 'decks', 'slides', 'presentation', 'social', 'responsable'],
     actions: ['jump_experience', 'linkedin'],
     suggestions: ['Tell me more', 'What has he built?', 'Open to work?'],
     respond: (lang) => {
@@ -487,13 +487,13 @@ const ZEXTER_INTENTS = [
         : pickVariant('exp_en', [
             "Zakaria is active both behind the keyboard and leading campus tech communities:",
             "Here's his leadership, media design, and event-organizing track record (`roles.log`):",
-            "Beyond coursework, he leads club strategy, visual media design, and hackathons:"
+            "Beyond coursework, he leads club strategy, graphic design & media, and hackathons:"
           ]);
       return {
         text: intro,
         bullets: [
           'Vice-Président — Al Khawarizmi IT & Robotics Club (tech/robotics workshops, partnerships, hackathons)',
-          'Designer & Responsable Média — Al Khawarizmi IT & Robotics Club (2025–2026: event affiches/posters & social media posts)',
+          'Designer & Head of Media — Al Khawarizmi IT & Robotics Club (2025–2026: graphic design, social media posts, posters, roll-ups, X-banners & workshop presentation decks)',
           'Organizer & Event Facilitator — Hackathon Vibe Coding 2026 (public comms, sponsorships, academic partnerships)'
         ]
       };
@@ -744,7 +744,7 @@ function buildFollowupResponse(lastIntent, lastEntity, lang) {
   if (lastIntent === 'experience') {
     return {
       intentId: 'experience',
-      text: "At Al Khawarizmi IT & Robotics Club, Zakaria combines leadership as Vice-Président with hands-on visual direction as Designer & Responsable Média (2025–2026) — crafting event affiches/posters and social media posts — alongside co-organizing Hackathon Vibe Coding 2026.",
+      text: "At Al Khawarizmi IT & Robotics Club, Zakaria serves as both Vice-Président and Designer & Head of Media (2025–2026) — leading visual communication, promotional posters, roll-ups, X-banners, social media campaigns, and presentation decks for beginner programming & technical workshops — alongside co-organizing Hackathon Vibe Coding 2026.",
       actions: ['jump_experience', 'linkedin'],
       suggestions: ['What has he built?', 'Open to work?', 'Download CV']
     };
